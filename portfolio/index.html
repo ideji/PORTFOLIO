@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Adekunle Ayodeji Adeola | Data & Operations Analyst</title>
+<meta name="description" content="Data & Operations Analyst with 9+ years of experience building data pipelines, workflow automation systems, and analytics dashboards for government and enterprise."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy: #0D1B2A;
+  --navy-mid: #132336;
+  --navy-card: #1A2E42;
+  --teal: #0E9E8E;
+  --teal-dim: #0A6B5F;
+  --teal-glow: rgba(14,158,142,0.15);
+  --amber: #E8A430;
+  --text: #C8D8E8;
+  --text-muted: #6B85A0;
+  --text-dim: #3D5470;
+  --white: #F0F6FF;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+  --border: rgba(14,158,142,0.2);
+  --border-dim: rgba(14,158,142,0.08);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ─────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--teal-dim); border-radius: 2px; }
+
+/* ── GRID OVERLAY ──────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border-dim) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-dim) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ───────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  background: rgba(13,27,42,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-dim);
+}
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--teal);
+  letter-spacing: 0.05em;
+}
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--teal); }
+.nav-cta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--teal);
+  border: 1px solid var(--teal);
+  padding: 0.4rem 1rem;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+}
+.nav-cta:hover {
+  background: var(--teal);
+  color: var(--navy);
+}
+
+/* ── HERO ──────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 3rem 4rem;
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--teal);
+  letter-spacing: 0.15em;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.3s;
+}
+.hero-name {
+  font-family: var(--mono);
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.5s;
+}
+.hero-name span { color: var(--teal); }
+.hero-title {
+  font-family: var(--mono);
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 300;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.7s;
+}
+.hero-desc {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  color: var(--text);
+  max-width: 580px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.9s;
+}
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 1.1s;
+}
+.stat-item { text-align: left; }
+.stat-num {
+  font-family: var(--mono);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--teal);
+  display: block;
+}
+.stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 1.3s;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--navy);
+  background: var(--teal);
+  border: none;
+  padding: 0.75rem 1.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover { background: #0BB8A5; }
+.btn-secondary {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--teal);
+  background: transparent;
+  border: 1px solid var(--teal);
+  padding: 0.75rem 1.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+  display: inline-block;
+}
+.btn-secondary:hover { background: var(--teal-glow); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 3rem;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hero-scroll::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--text-dim);
+  animation: scrollLine 1.5s ease-in-out infinite alternate;
+}
+@keyframes scrollLine { from { width: 20px; } to { width: 60px; } }
+
+/* ── SECTIONS ──────────────────────────────────── */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 3rem;
+  position: relative;
+  z-index: 1;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 0.15em;
+}
+.section-title {
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+/* ── ABOUT ─────────────────────────────────────── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.about-text p {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.85;
+  margin-bottom: 1rem;
+}
+.about-text p:last-child { margin-bottom: 0; }
+.about-highlight {
+  color: var(--teal);
+  font-weight: 500;
+}
+.about-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+.info-block {
+  border-left: 2px solid var(--teal-dim);
+  padding-left: 1.25rem;
+}
+.info-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+.info-val {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--white);
+}
+.info-val a {
+  color: var(--teal);
+  text-decoration: none;
+}
+.info-val a:hover { text-decoration: underline; }
+
+/* ── SKILLS ────────────────────────────────────── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.skill-category {
+  background: var(--navy-card);
+  border: 1px solid var(--border-dim);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.skill-category:hover { border-color: var(--border); }
+.skill-category::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal), transparent);
+}
+.skill-cat-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.skill-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.skill-name {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+}
+.skill-bar-bg {
+  width: 80px;
+  height: 3px;
+  background: var(--navy);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.skill-bar {
+  height: 100%;
+  background: var(--teal);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s ease;
+}
+.skill-bar.animate { transform: scaleX(1); }
+
+/* ── EXPERIENCE ────────────────────────────────── */
+.exp-timeline { position: relative; }
+.exp-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--teal), var(--teal-dim), transparent);
+}
+.exp-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2.5rem;
+  padding: 2rem 0 2rem 0;
+  border-bottom: 1px solid var(--border-dim);
+  position: relative;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.exp-item.visible { opacity: 1; transform: translateX(0); }
+.exp-item::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 2.4rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+}
+.exp-item:last-child { border-bottom: none; }
+.exp-meta { padding-left: 1.5rem; }
+.exp-period {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.exp-company {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  display: block;
+}
+.exp-content {}
+.exp-role {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+.exp-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+.exp-achievements { list-style: none; }
+.exp-achievements li {
+  font-size: 0.88rem;
+  color: var(--text);
+  padding: 0.3rem 0;
+  padding-left: 1.25rem;
+  position: relative;
+  line-height: 1.6;
+}
+.exp-achievements li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-size: 10px;
+  top: 0.45rem;
+}
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--teal);
+  border: 1px solid var(--teal-dim);
+  padding: 0.2rem 0.6rem;
+  letter-spacing: 0.05em;
+}
+
+/* ── PROJECTS ──────────────────────────────────── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.project-card {
+  background: var(--navy-card);
+  border: 1px solid var(--border-dim);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s;
+}
+.project-card.visible { opacity: 1; transform: translateY(0); }
+.project-card:hover { border-color: var(--border); }
+.project-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.project-card:hover::after { transform: scaleX(1); }
+.project-number {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+}
+.project-title {
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+.project-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+.project-metric {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--amber);
+  margin-bottom: 1rem;
+  background: rgba(232,164,48,0.08);
+  padding: 0.4rem 0.75rem;
+  display: inline-block;
+}
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tech-chip {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  border: 1px solid var(--border-dim);
+  padding: 0.15rem 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+/* ── CERTIFICATIONS ────────────────────────────── */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.cert-card {
+  border: 1px solid var(--border-dim);
+  padding: 1.25rem;
+  background: var(--navy-card);
+  transition: border-color 0.3s;
+}
+.cert-card:hover { border-color: var(--border); }
+.cert-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+.cert-name {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+.cert-issuer {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ── CONTACT ───────────────────────────────────── */
+#contact {
+  border-top: 1px solid var(--border-dim);
+}
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.contact-text h2 {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+.contact-text h2 span { color: var(--teal); }
+.contact-text p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+.contact-links { display: flex; flex-direction: column; gap: 1rem; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-dim);
+  background: var(--navy-card);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.3s, background 0.3s;
+}
+.contact-link:hover {
+  border-color: var(--border);
+  background: var(--teal-glow);
+  color: var(--teal);
+}
+.contact-link-icon {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--teal);
+  min-width: 24px;
+}
+.contact-link-text {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.contact-link-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 0.1rem;
+}
+
+/* ── FOOTER ────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--border-dim);
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.footer-copy {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.footer-copy span { color: var(--teal); }
+.footer-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--teal);
+}
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ── ANIMATIONS ────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── HAMBURGER (MOBILE) ────────────────────────── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--teal);
+  transition: all 0.3s;
+}
+
+/* ── RESPONSIVE ────────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 4rem 1.5rem; }
+  #hero { padding: 5rem 1.5rem 4rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .cert-grid { grid-template-columns: repeat(2, 1fr); }
+  .exp-item { grid-template-columns: 1fr; gap: 0.75rem; }
+  .exp-meta { padding-left: 2rem; }
+  footer { padding: 1.5rem; flex-direction: column; gap: 0.75rem; text-align: center; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: 1fr; }
+  .hero-name { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">// adeola.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <a href="mailto:dejiadekunle1@yahoo.com" class="nav-cta">hire me</a>
+  <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-tag">// data & operations analyst — lagos, nigeria</p>
+  <h1 class="hero-name">Adekunle<br/><span>Ayodeji</span> Adeola</h1>
+  <p class="hero-title">data engineer · analyst · operations architect</p>
+  <p class="hero-desc">
+    I build data systems that turn raw government and enterprise records into decisions.
+    9+ years of applied analytics across vehicle compliance, fleet operations, and AI infrastructure —
+    from 2.3M-record pipelines to production Power Apps deployments.
+  </p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">2.3M</span>
+      <span class="stat-label">records processed</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">9+</span>
+      <span class="stat-label">years experience</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">₦26.8M</span>
+      <span class="stat-label">revenue gap uncovered</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">21K+</span>
+      <span class="stat-label">vehicle records annotated</span>
+    </div>
+  </div>
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">view projects</a>
+    <a href="#contact" class="btn-secondary">get in touch</a>
+  </div>
+  <div class="hero-scroll">scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">01.</span>
+    <h2 class="section-title">about</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a <span class="about-highlight">Principal Vehicle Inspection Officer</span> at Lagos State Government's Vehicle Inspection Service, where I've spent nearly a decade turning regulatory data into intelligence.
+        But I'm more than my title — I'm the person who independently built a <span class="about-highlight">2.3-million record compliance database</span> from scratch using Python scrapers, then built the dashboards to make sense of it.
+      </p>
+      <p>
+        My engineering background (B.Eng, Mechanical Engineering, Covenant University) gives me the systems-thinking to design data architectures that hold up at scale.
+        My government experience gives me the domain knowledge that pure data scientists often lack.
+      </p>
+      <p>
+        I'm currently participating in the <span class="about-highlight">World Bank Government Analytics Program (Spring 2026)</span> and was most recently a Technical Support Specialist at a US-based IoT firm (Baaraku) — proving I can deliver in remote, international environments.
+      </p>
+      <p>
+        I'm open to remote data analyst, operations analyst, human data, and workflow automation roles globally.
+      </p>
+    </div>
+    <div class="about-sidebar">
+      <div class="info-block">
+        <div class="info-label">location</div>
+        <div class="info-val">Lagos, Nigeria · Open to Remote</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">current focus</div>
+        <div class="info-val">World Bank Gov Analytics Program (Spring 2026)</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">education</div>
+        <div class="info-val">B.Eng Mechanical Engineering<br/>Covenant University, 2013</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">email</div>
+        <div class="info-val"><a href="mailto:dejiadekunle1@yahoo.com">dejiadekunle1@yahoo.com</a></div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">linkedin</div>
+        <div class="info-val"><a href="https://linkedin.com/in/ayodejiadekunle" target="_blank">linkedin.com/in/ayodejiadekunle</a></div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">github</div>
+        <div class="info-val"><a href="https://github.com/ideji" target="_blank">github.com/ideji</a></div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">languages</div>
+        <div class="info-val">English (Professional) · Yoruba (Native) · German (Elementary)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">02.</span>
+    <h2 class="section-title">skills & tools</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-cat-title">// data engineering</div>
+      <div class="skill-item"><span class="skill-name">Python (Pandas, Playwright)</span><div class="skill-bar-bg"><div class="skill-bar" data-width="90"></div></div></div>
+      <div class="skill-item"><span class="skill-name">pdfplumber / reportlab</span><div class="skill-bar-bg"><div class="skill-bar" data-width="85"></div></div></div>
+      <div class="skill-item"><span class="skill-name">aiohttp / async scraping</span><div class="skill-bar-bg"><div class="skill-bar" data-width="82"></div></div></div>
+      <div class="skill-item"><span class="skill-name">GeoPandas</span><div class="skill-bar-bg"><div class="skill-bar" data-width="65"></div></div></div>
+      <div class="skill-item"><span class="skill-name">ETL Pipeline Design</span><div class="skill-bar-bg"><div class="skill-bar" data-width="88"></div></div></div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">// analytics & BI</div>
+      <div class="skill-item"><span class="skill-name">Power BI (30+ DAX measures)</span><div class="skill-bar-bg"><div class="skill-bar" data-width="88"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Microsoft Excel</span><div class="skill-bar-bg"><div class="skill-bar" data-width="92"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Data Quality Frameworks</span><div class="skill-bar-bg"><div class="skill-bar" data-width="85"></div></div></div>
+      <div class="skill-item"><span class="skill-name">KPI Design & Monitoring</span><div class="skill-bar-bg"><div class="skill-bar" data-width="90"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Pareto / Root Cause Analysis</span><div class="skill-bar-bg"><div class="skill-bar" data-width="87"></div></div></div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">// automation & platforms</div>
+      <div class="skill-item"><span class="skill-name">Power Apps (production)</span><div class="skill-bar-bg"><div class="skill-bar" data-width="83"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Power Automate</span><div class="skill-bar-bg"><div class="skill-bar" data-width="80"></div></div></div>
+      <div class="skill-item"><span class="skill-name">SharePoint</span><div class="skill-bar-bg"><div class="skill-bar" data-width="78"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Asana (Certified)</span><div class="skill-bar-bg"><div class="skill-bar" data-width="85"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Salesforce Service Cloud</span><div class="skill-bar-bg"><div class="skill-bar" data-width="72"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">03.</span>
+    <h2 class="section-title">experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">Nov 2025 – Mar 2026</span>
+        <span class="exp-company">Baaraku · Remote (US)</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Technical Support Specialist</div>
+        <p class="exp-desc">Fully remote technical support for a US-based IoT/telematics SaaS platform, managing customer data workflows and system monitoring via Salesforce and Talkdesk.</p>
+        <ul class="exp-achievements">
+          <li>Managed telemetry data streams across client accounts, maintaining data integrity and escalating anomalies through structured documentation</li>
+          <li>Collaborated asynchronously with US engineering teams, demonstrating reliability in a remote-first international environment</li>
+          <li>Triaged high-volume technical queries and maintained structured case records in Salesforce Service Cloud</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Salesforce</span>
+          <span class="tag">Talkdesk</span>
+          <span class="tag">IoT/Telematics</span>
+          <span class="tag">Remote</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">Feb 2017 – Present</span>
+        <span class="exp-company">Lagos State VIS · Amuwo/Apapa</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Principal Vehicle Inspection Officer</div>
+        <p class="exp-desc">Led data and operational functions for a major Lagos State government enforcement zone, supervising staff and independently building the zone's entire data infrastructure.</p>
+        <ul class="exp-achievements">
+          <li>Engineered Python scrapers extracting <strong style="color:var(--teal)">2.3M+ vehicle compliance records</strong> across 5 government portals (AUTOVIN, RWC, FRSC, Autoreg, lagroute.org)</li>
+          <li>Analysed 526,301-row RWC dataset; uncovered a 29.4% conversion gap revealing <strong style="color:var(--teal)">~₦26.8M annual revenue leakage</strong></li>
+          <li>Built and deployed 8-screen Power Apps mobile app with SharePoint backend (33 columns) and 2 Power Automate report-generation flows — live in production</li>
+          <li>Developed 30+ Power BI DAX measures tracking weekly zonal KPIs and inspection workforce performance</li>
+          <li>Created 21,919-vehicle AUTOVIN annotation database with normalized labelling taxonomy (human data initiative)</li>
+          <li>Proposed Predictive Vehicle Compliance Analytics System to World Bank Government Analytics Program</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Power Apps</span>
+          <span class="tag">SharePoint</span>
+          <span class="tag">Power Automate</span>
+          <span class="tag">Playwright</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">2015 – 2017</span>
+        <span class="exp-company">African Foundries Limited</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Quality Assurance Analyst</div>
+        <p class="exp-desc">Applied data analytics and quality systems in a high-volume manufacturing environment, building the organisation's first data-driven dispatch intelligence dashboard.</p>
+        <ul class="exp-achievements">
+          <li>Built Pareto-based dispatch analytics dashboard identifying that 20% of customers generated 80% of dispatch volume — enabling targeted workflow prioritisation</li>
+          <li>Designed and monitored QA data collection protocols ensuring accuracy across production and logistics workflows</li>
+          <li>Produced structured management reports translating raw production data into operational recommendations</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Excel</span>
+          <span class="tag">Pareto Analysis</span>
+          <span class="tag">QA Frameworks</span>
+          <span class="tag">Operations Reporting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">2012</span>
+        <span class="exp-company">Nigeria LNG</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Engineering Intern</div>
+        <p class="exp-desc">Industrial attachment at Nigeria LNG, gaining exposure to large-scale energy infrastructure operations and engineering systems management.</p>
+        <div class="exp-tags">
+          <span class="tag">Engineering</span>
+          <span class="tag">LNG Operations</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">04.</span>
+    <h2 class="section-title">projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-number">// project_01</div>
+      <div class="project-title">Lagos Vehicle Compliance Data Engine</div>
+      <p class="project-desc">End-to-end Python data pipeline scraping 2.3M+ vehicle compliance records from 5 Nigerian government portals. Includes async scrapers, PDF extraction, data normalisation, and Power BI analytics layer.</p>
+      <div class="project-metric">2,300,000+ records · 5 data sources · ₦26.8M insight</div>
+      <div class="project-tech">
+        <span class="tech-chip">Python</span>
+        <span class="tech-chip">Playwright</span>
+        <span class="tech-chip">aiohttp</span>
+        <span class="tech-chip">pdfplumber</span>
+        <span class="tech-chip">Power BI</span>
+        <span class="tech-chip">Pandas</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">// project_02</div>
+      <div class="project-title">Power Platform Inspection Reporting Suite</div>
+      <p class="project-desc">Full 8-screen Power Apps mobile application connected to SharePoint (33 data columns) with two Power Automate flows generating individual submission PDFs and consolidated weekly director reports. Deployed to production.</p>
+      <div class="project-metric">Production deployed · 2 automated flows · 33-column schema</div>
+      <div class="project-tech">
+        <span class="tech-chip">Power Apps</span>
+        <span class="tech-chip">Power Automate</span>
+        <span class="tech-chip">SharePoint</span>
+        <span class="tech-chip">Power BI</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">// project_03</div>
+      <div class="project-title">AUTOVIN Human Data Annotation Knowledge Base</div>
+      <p class="project-desc">Normalised 21,919-vehicle annotation database with structured taxonomy for vehicle type (8 classes), colour (10 categories), and transmission (2 options). Designed for downstream AI/ML training data workflows — directly analogous to human data labelling for AI labs.</p>
+      <div class="project-metric">21,919 labelled vehicles · 3-dimension taxonomy</div>
+      <div class="project-tech">
+        <span class="tech-chip">Python</span>
+        <span class="tech-chip">Data Annotation</span>
+        <span class="tech-chip">Taxonomy Design</span>
+        <span class="tech-chip">Excel</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">// project_04</div>
+      <div class="project-title">RWC Revenue Conversion Analysis</div>
+      <p class="project-desc">Deep analysis of 526,301-row Roadworthiness Certificate dataset. Identified a 29.4% referral-to-issuance conversion gap translating to ~₦26.8M in annual uncaptured revenue. Produced 30+ DAX measures and executive dashboard.</p>
+      <div class="project-metric">526,301 rows analysed · 29.4% conversion gap found</div>
+      <div class="project-tech">
+        <span class="tech-chip">Power BI</span>
+        <span class="tech-chip">DAX</span>
+        <span class="tech-chip">Excel</span>
+        <span class="tech-chip">Python</span>
+        <span class="tech-chip">Revenue Analytics</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">// project_05</div>
+      <div class="project-title">Predictive Vehicle Compliance Analytics System</div>
+      <p class="project-desc">World Bank Government Analytics Program proposal: a predictive compliance system integrating VIS inspection records, MVAA registration data, and LASTMA violation data to forecast non-compliance patterns and optimise enforcement resource allocation across Lagos.</p>
+      <div class="project-metric">World Bank Gov Analytics Program · Spring 2026</div>
+      <div class="project-tech">
+        <span class="tech-chip">Predictive Analytics</span>
+        <span class="tech-chip">Python</span>
+        <span class="tech-chip">GeoPandas</span>
+        <span class="tech-chip">Gov Data</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">// project_06</div>
+      <div class="project-title">WhatsApp Vehicle Registration Parser</div>
+      <p class="project-desc">Flexible Python script parsing unstructured WhatsApp-sourced vehicle registration data into a clean, schema-validated database. Handles multiple message formats, resolves parsing errors, and normalises output for downstream analytics.</p>
+      <div class="project-metric">Unstructured → structured · multi-format parser</div>
+      <div class="project-tech">
+        <span class="tech-chip">Python</span>
+        <span class="tech-chip">Regex</span>
+        <span class="tech-chip">Data Cleaning</span>
+        <span class="tech-chip">Schema Validation</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header">
+    <span class="section-num">05.</span>
+    <h2 class="section-title">certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <span class="cert-icon">🌍</span>
+      <div class="cert-name">World Bank Government Analytics Program</div>
+      <div class="cert-issuer">World Bank · Spring 2026 (In Progress)</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">✅</span>
+      <div class="cert-name">Asana Certified Workflow Specialist</div>
+      <div class="cert-issuer">Asana · March 2025</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">📊</span>
+      <div class="cert-name">Data Analytics Job Simulation</div>
+      <div class="cert-issuer">Deloitte Australia · Forage</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">🎓</span>
+      <div class="cert-name">Design Your Career</div>
+      <div class="cert-issuer">edX</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">🔧</span>
+      <div class="cert-name">Introduction to Steel</div>
+      <div class="cert-issuer">edX</div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">🐍</span>
+      <div class="cert-name">Python for Data Analysis</div>
+      <div class="cert-issuer">Self-directed · Pandas, GeoPandas, Google Colab</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-num">06.</span>
+    <h2 class="section-title">contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-text">
+      <h2>Let's build<br/><span>something useful</span></h2>
+      <p>
+        I'm actively seeking remote data analyst, operations analyst, human data, and workflow automation roles.
+        I'm also open to consulting engagements — especially for Nigerian government agencies and logistics companies with fleet data challenges.
+      </p>
+      <p>
+        If you have a data problem that needs solving — from pipeline architecture to production dashboards — let's talk.
+      </p>
+      <a href="mailto:dejiadekunle1@yahoo.com" class="btn-primary" style="margin-top:1rem;">send a message</a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:dejiadekunle1@yahoo.com" class="contact-link">
+        <span class="contact-link-icon">@</span>
+        <div>
+          <span class="contact-link-text">dejiadekunle1@yahoo.com</span>
+          <span class="contact-link-label">email</span>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/ayodejiadekunle" target="_blank" class="contact-link">
+        <span class="contact-link-icon">in</span>
+        <div>
+          <span class="contact-link-text">linkedin.com/in/ayodejiadekunle</span>
+          <span class="contact-link-label">linkedin</span>
+        </div>
+      </a>
+      <a href="https://github.com/ideji" target="_blank" class="contact-link">
+        <span class="contact-link-icon">&lt;/&gt;</span>
+        <div>
+          <span class="contact-link-text">github.com/ideji</span>
+          <span class="contact-link-label">github</span>
+        </div>
+      </a>
+      <a href="tel:+2347032207121" class="contact-link">
+        <span class="contact-link-icon">☎</span>
+        <div>
+          <span class="contact-link-text">+234 703 220 7121</span>
+          <span class="contact-link-label">phone · whatsapp</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2026 <span>Adekunle Ayodeji Adeola</span> · Built with precision</div>
+  <div class="footer-status">
+    <div class="status-dot"></div>
+    open to opportunities
+  </div>
+</footer>
+
+<script>
+// ── Scroll reveal ─────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate skill bars
+      entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+        const w = bar.dataset.width;
+        bar.style.width = w + '%';
+        bar.classList.add('animate');
+      });
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.exp-item, .project-card, .skill-category, .cert-card').forEach(el => {
+  observer.observe(el);
+});
+
+// Stagger project cards
+document.querySelectorAll('.project-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.1) + 's';
+});
+
+// ── Mobile menu ───────────────────────────────────
+function toggleMobileMenu() {
+  const nav = document.querySelector('nav');
+  const links = document.querySelector('.nav-links');
+  const isOpen = links.style.display === 'flex';
+  links.style.cssText = isOpen
+    ? ''
+    : 'display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--navy-mid);padding:1.5rem;gap:1rem;border-bottom:1px solid var(--border-dim)';
+}
+
+// ── Nav active link ───────────────────────────────
+window.addEventListener('scroll', () => {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 150) current = sec.id;
+  });
+  navLinks.forEach(link => {
+    link.style.color = link.getAttribute('href') === '#' + current
+      ? 'var(--teal)' : '';
+  });
+});
+</script>
+</body>
+</html>
